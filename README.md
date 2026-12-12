@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LearnSpace
 
-## Getting Started
+A Next.js (TypeScript + Tailwind CSS) learning platform landing page featuring two reusable components:
 
-First, run the development server:
+- **InstructorCard**: banner, profile image, title, stats (enrollments, followers, rating), expertise tags, and a Follow button.
+- **CourseCard**: thumbnail, category label, bookmark button, instructor info, title, rating, students, level, tags, and pricing.
+
+## Tech Stack
+
+- Next.js (App Router)
+- React + TypeScript
+- Tailwind CSS
+- lucide-react (icons)
+
+## Setup & Run
+
+1. Clone the repository
+
+```bash
+git clone https://github.com/YOUR-USERNAME/learnspace.git
+cd learnspace
+```
+
+2. Install dependencies
+
+```bash
+npm install
+```
+
+3. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. Open http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+app/
+  layout.tsx          Root layout (Inter font, metadata)
+  page.tsx            Home page (navbar, hero, instructor, courses, categories, footer)
+  globals.css         Global styles
+components/
+  CourseCard.tsx      Reusable course card
+  InstructorCard.tsx  Reusable instructor card
+data/
+  courses.ts          Mock course data and categories
+  instructors.ts      Mock instructor data
+public/               Images
+screenshots/          Project screenshots
+```
 
-## Learn More
+## Architectural Decisions
 
-To learn more about Next.js, take a look at the following resources:
+- **Reusable components:** Both cards receive all content through typed props (`CourseCardProps`, `InstructorCardProps`), so they can be reused with any data.
+- **Data-driven rendering:** Content lives in `data/` files and is rendered with `.map()`, with no hardcoded content in component markup.
+- **Local state for interactions:** Follow and Bookmark buttons use `useState`, with `aria-pressed` for accessibility. Following also updates the followers count.
+- **Category filtering:** `selectedCategory` state in `page.tsx` filters the course list. Category cards and footer links also set this filter.
+- **Responsive design:** Tailwind breakpoints (`sm`, `md`, `lg`) with a grid that goes from 1 to 2 to 3 columns, plus `flex-wrap` for smaller screens.
+- **Styling:** Tailwind utility classes for consistent spacing, colors, borders, and shadows.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Screenshots
+<img width="1912" height="1012" alt="Screenshot 2026-12-12 210836" src="https://github.com/user-attachments/assets/9a49684a-1fb6-4e7c-a211-7397669a2a54" />
+<img width="1912" height="947" alt="Screenshot 2026-12-12 212834" src="https://github.com/user-attachments/assets/a7f15118-ec40-4beb-9e1f-f9fdc585266a" />
+<img width="1897" height="912" alt="Screenshot 2026-12-12 211134" src="https://github.com/user-attachments/assets/6bf18447-b4d7-4ef5-b0d5-96ad70e2efd9" />
+<img width="1892" height="1012" alt="Screenshot 2026-12-12 211054" src="https://github.com/user-attachments/assets/49e0e0a8-999c-48d2-be87-6307dce2a12c" />
+<img width="1916" height="1006" alt="Screenshot 2026-12-12 210957" src="https://github.com/user-attachments/assets/b0f0e6a2-6512-44ac-983d-8f322fc67c30" />
